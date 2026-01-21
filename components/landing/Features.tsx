@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Card } from '../ui/Card';
+import Image from 'next/image';
 
 export const Features: React.FC = () => {
     const features = [
@@ -106,29 +107,40 @@ export const Features: React.FC = () => {
                     transition={{ delay: 0.6, duration: 0.6 }}
                     className="mt-16"
                 >
-                    <div className="glass-strong p-8 rounded-2xl border-2 border-brand-primary/30">
-                        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="glass-strong p-8 rounded-2xl border-2 border-brand-primary/30 overflow-hidden">
+                        <div className="grid lg:grid-cols-2 gap-12 items-center">
                             <div>
-                                <h3 className="text-2xl font-bold text-white mb-2">
-                                    🚀 Fully Autonomous AI Agents
+                                <h3 className="text-3xl font-bold text-white mb-4">
+                                    🚀 Powered by Veo 3 & Next-Gen AI
                                 </h3>
-                                <p className="text-gray-300">
-                                    9 specialized AI agents work together to analyze, edit, and optimize your content
+                                <p className="text-gray-300 text-lg mb-6">
+                                    MagVid leverages Google's Veo 3 technology for cinematic caption rendering
+                                    and high-fidelity visual effects. Our orchestrator manages 9 specialized
+                                    AI agents to ensure your content is always viral-ready.
                                 </p>
+                                <div className="flex flex-wrap gap-2">
+                                    {['Orchestrator', 'Transcription', 'Content AI', 'Caption AI', 'Visual AI', 'Rendering', 'SEO Agent', 'Thumbnails'].map((agent, i) => (
+                                        <motion.div
+                                            key={i}
+                                            initial={{ opacity: 0, scale: 0 }}
+                                            whileInView={{ opacity: 1, scale: 1 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: 0.8 + i * 0.05, duration: 0.3 }}
+                                            className="px-3 py-1 bg-brand-primary/20 border border-brand-primary/30 rounded-full text-xs text-brand-primary font-medium whitespace-nowrap"
+                                        >
+                                            {agent}
+                                        </motion.div>
+                                    ))}
+                                </div>
                             </div>
-                            <div className="flex gap-2">
-                                {['Orchestrator', 'Transcription', 'Content AI', 'Caption AI', 'Visual AI', 'Rendering'].map((agent, i) => (
-                                    <motion.div
-                                        key={i}
-                                        initial={{ opacity: 0, scale: 0 }}
-                                        whileInView={{ opacity: 1, scale: 1 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: 0.8 + i * 0.05, duration: 0.3 }}
-                                        className="px-3 py-1 bg-brand-primary/20 border border-brand-primary/30 rounded-full text-xs text-brand-primary font-medium whitespace-nowrap"
-                                    >
-                                        {agent}
-                                    </motion.div>
-                                ))}
+                            <div className="relative aspect-video rounded-xl overflow-hidden border border-white/10 shadow-glow">
+                                <Image
+                                    src="/ai_processing_dashboard_1768991073804.png"
+                                    alt="AI Processing Dashboard"
+                                    fill
+                                    className="object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-transparent pointer-events-none" />
                             </div>
                         </div>
                     </div>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 export const PlatformReady: React.FC = () => {
     const platforms = [
@@ -91,6 +92,31 @@ export const PlatformReady: React.FC = () => {
                         </motion.div>
                     ))}
                 </div>
+
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4, duration: 0.8 }}
+                    className="mt-20 relative max-w-5xl mx-auto rounded-3xl overflow-hidden glass-strong border border-brand-primary/20 aspect-[21/9] group"
+                >
+                    <Image
+                        src="/viral_results_chart_mockup_1768991108051.png"
+                        alt="Viral Growth Metrics"
+                        fill
+                        className="object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center p-8 bg-gradient-to-r from-brand-darker/80 via-transparent to-brand-darker/80">
+                        <div className="text-center">
+                            <h3 className="text-4xl font-display font-bold text-white mb-4">
+                                Experience <span className="gradient-text">Exponential Growth</span>
+                            </h3>
+                            <p className="text-xl text-gray-300 max-w-xl mx-auto">
+                                Our users see an average of 300% increase in engagement within the first 30 days of using MagVid's AI optimization.
+                            </p>
+                        </div>
+                    </div>
+                </motion.div>
 
                 {/* Additional info */}
                 <motion.div

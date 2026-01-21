@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/Button';
+import Link from 'next/link';
 
 export const FinalCTA: React.FC = () => {
     return (
@@ -34,12 +35,14 @@ export const FinalCTA: React.FC = () => {
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                        <Button size="xl" variant="primary" className="group">
-                            Start Creating Now
-                            <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
-                        </Button>
+                        <Link href="/dashboard">
+                            <Button size="xl" variant="primary" className="group">
+                                Start Creating Now
+                                <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </Button>
+                        </Link>
                         <Button size="xl" variant="outline">
                             Watch Demo
                         </Button>

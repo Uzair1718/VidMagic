@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/Button';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const Hero: React.FC = () => {
     return (
@@ -62,18 +63,21 @@ export const Hero: React.FC = () => {
                         </h1>
 
                         <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-                            MagVid autonomously detects viral moments, generates animated captions,
-                            and publishes studio-quality shorts to YouTube and Facebook.
-                            <span className="text-white font-semibold"> No editing required.</span>
+                            MagVid is an autonomous AI agent that transforms long videos into high-impact shorts.
+                            Powered by the latest video generation models like <span className="text-brand-primary font-semibold">Veo 3</span>,
+                            our tool detects viral clips, generates cinematic captions, and optimizes for maximum engagement.
+                            <span className="text-white font-semibold"> Fully autonomous. No manual editing.</span>
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4">
-                            <Button size="xl" variant="primary" className="group">
-                                Generate Shorts
-                                <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                </svg>
-                            </Button>
+                            <Link href="/dashboard">
+                                <Button size="xl" variant="primary" className="group">
+                                    Generate Shorts
+                                    <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                    </svg>
+                                </Button>
+                            </Link>
                             <Button size="xl" variant="outline">
                                 See How It Works
                             </Button>
@@ -109,30 +113,28 @@ export const Hero: React.FC = () => {
                         transition={{ delay: 0.4, duration: 0.8 }}
                         className="relative"
                     >
-                        <div className="grid grid-cols-2 gap-4">
-                            {[1, 2, 3, 4].map((i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, scale: 0.8 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: 0.6 + i * 0.1, duration: 0.5 }}
-                                    whileHover={{ scale: 1.05, rotate: i % 2 === 0 ? 2 : -2 }}
-                                    className="aspect-[9/16] bg-gradient-to-br from-brand-primary/20 to-brand-secondary/20 rounded-xl border border-white/10 overflow-hidden relative group cursor-pointer"
-                                >
-                                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                        <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform">
-                                            <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M8 5v14l11-7z" />
-                                            </svg>
-                                        </div>
+                        <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-glow group">
+                            <Image
+                                src="/ai_video_hero_1768990988253.png"
+                                alt="AI Generated Video Preview"
+                                fill
+                                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                                priority
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                            <div className="absolute bottom-6 left-6 right-6">
+                                <div className="flex items-center gap-3 mb-2">
+                                    <div className="w-10 h-10 rounded-full bg-brand-primary/20 backdrop-blur-sm flex items-center justify-center border border-brand-primary/30">
+                                        <svg className="w-5 h-5 text-brand-primary" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
                                     </div>
-                                    <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                                        <p className="text-xs text-white font-medium">Sample Short {i}</p>
-                                        <p className="text-xs text-gray-300">1.2M views</p>
+                                    <div>
+                                        <p className="text-sm font-semibold text-white">Cinematic Captions</p>
+                                        <p className="text-xs text-gray-300">Generated by Veo 3</p>
                                     </div>
-                                </motion.div>
-                            ))}
+                                </div>
+                            </div>
                         </div>
 
                         {/* Floating badge */}
@@ -140,9 +142,9 @@ export const Hero: React.FC = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1.2, duration: 0.5 }}
-                            className="absolute -top-4 -right-4 bg-gradient-to-r from-brand-primary to-brand-secondary p-4 rounded-xl shadow-glow"
+                            className="absolute -top-4 -right-4 bg-gradient-to-r from-brand-primary to-brand-secondary p-4 rounded-xl shadow-glow z-20"
                         >
-                            <p className="text-sm font-semibold text-white">⚡ Generated in 2 min</p>
+                            <p className="text-sm font-semibold text-white">⚡ AI-Powered Rendering</p>
                         </motion.div>
                     </motion.div>
                 </div>
