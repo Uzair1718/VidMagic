@@ -1,0 +1,56 @@
+{
+    "name": "magvid",
+    "version": "1.0.0",
+    "private": true,
+    "description": "AI-powered video shorts generation platform",
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint",
+        "remotion:preview": "remotion preview",
+        "remotion:render": "remotion render",
+        "db:migrate": "node scripts/migrate.js",
+        "db:test": "node scripts/test-db.js",
+        "netlify:dev": "netlify dev",
+        "dev:all": "netlify dev"
+    },
+    "dependencies": {
+        "@google/generative-ai": "^0.21.0",
+        "@remotion/cli": "^4.0.0",
+        "@remotion/player": "^4.0.0",
+        "axios": "^1.6.0",
+        "clsx": "^2.1.0",
+        "date-fns": "^3.0.0",
+        "fluent-ffmpeg": "^2.1.2",
+        "framer-motion": "^11.0.0",
+        "groq-sdk": "^0.7.0",
+        "next": "^14.2.0",
+        "pg": "^8.11.0",
+        "react": "^18.3.0",
+        "react-dom": "^18.3.0",
+        "remotion": "^4.0.0",
+        "tailwind-merge": "^2.2.0",
+        "ytdl-core": "^4.11.5",
+        "zod": "^3.22.0"
+    },
+    "devDependencies": {
+        "@netlify/functions": "^5.1.2",
+        "@remotion/eslint-config": "^4.0.0",
+        "@types/fluent-ffmpeg": "^2.1.24",
+        "@types/node": "^20.19.30",
+        "@types/pg": "^8.11.0",
+        "@types/react": "^18.3.0",
+        "@types/react-dom": "^18.3.0",
+        "autoprefixer": "^10.4.0",
+        "eslint": "^8.56.0",
+        "eslint-config-next": "^14.2.0",
+        "netlify-cli": "^17.0.0",
+        "postcss": "^8.4.0",
+        "tailwindcss": "^3.4.0",
+        "typescript": "^5.3.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
